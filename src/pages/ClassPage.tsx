@@ -80,7 +80,12 @@ export default function ClassPage() {
 
   useEffect(() => {
     void loadAll();
-  }, [loadAll]);
+    // Pick up students who join with the class code while this page is open.
+    const timer = window.setInterval(() => {
+      void reloadMembers().catch(() => undefined);
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [loadAll, reloadMembers]);
 
   const refreshAttendance = useCallback(async () => {
     if (!backend || !selectedId) {
@@ -102,8 +107,10 @@ export default function ClassPage() {
     void refreshAttendance();
     return backend.subscribeSessionAttendance(selectedId, () => {
       void refreshAttendance();
+      // A new check-in can come from a student who joined the class after this page loaded.
+      void reloadMembers();
     });
-  }, [backend, selectedId, refreshAttendance]);
+  }, [backend, selectedId, refreshAttendance, reloadMembers]);
 
   async function handleAddMember(e: FormEvent) {
     e.preventDefault();

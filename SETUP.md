@@ -12,12 +12,16 @@ This guide sets up the Supabase backend and runs the app locally.
 
 ## 2. Run the database migrations
 
-Open **SQL Editor** in the Supabase dashboard and run these files in order.
-Copy the whole file, paste it, and click **Run**:
+Open **SQL Editor** in the Supabase dashboard and run every file in
+`supabase/migrations/` in name order (oldest first). Copy the whole file,
+paste it, and click **Run**:
 
-1. `supabase/migrations/20261224000001_schema.sql` - tables, indexes, signup trigger
-2. `supabase/migrations/20261224000002_rls.sql` - row level security and grants
-3. `supabase/migrations/20261224000003_rpcs.sql` - account and class functions, realtime
+1. `20261224000001_schema.sql` - tables, indexes, signup trigger
+2. `20261224000002_rls.sql` - row level security and grants
+3. `20261224000003_rpcs.sql` - account and class functions, realtime
+4. `20261224000004_fix_short_code_grant.sql` - lets lecturers create classes and sessions
+5. `20261224000005_anon_school_id_check.sql` - lets students sign up
+6. `20261224000006_student_sees_lecturer_name.sql` - lecturer name on student home
 
 Or use the CLI from the project folder:
 

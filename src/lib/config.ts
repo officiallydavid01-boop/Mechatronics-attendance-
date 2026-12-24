@@ -2,7 +2,11 @@
 
 const env = import.meta.env as Record<string, string | undefined>;
 
-export const supabaseUrl = (env.VITE_SUPABASE_URL ?? '').trim().replace(/\/+$/, '');
+// Tolerate a pasted REST URL such as https://xxxx.supabase.co/rest/v1/
+export const supabaseUrl = (env.VITE_SUPABASE_URL ?? '')
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/rest\/v1$/, '');
 export const supabaseAnonKey = (env.VITE_SUPABASE_ANON_KEY ?? '').trim();
 
 // Development-only switch. Never set this in production.
