@@ -1,0 +1,5 @@
+# Supabase CLI config. Replace project_id after `npx supabase link`.
+project_id = "attendance-system"
+
+[functions.check-in]
+verify_jwt = true
